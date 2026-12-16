@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportar - Amigos de animales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ui-page">
+    <header class="ui-header">
+        <div class="ui-header__brand">
+            <img src="img/logo.png" alt="Logo de la empresa" class="ui-header__img" width="180" height="80">
+            <div class="ui-header__info">
+                <h1 class="ui-title">Sistema de Gestión de Reportes</h1>
+                <p class="ui-subtitle">Formulario de registro para animales en situación de vulnerabilidad</p>
+            </div>
+        </div>
+        <nav class="ui-nav" aria-label="Navegación principal">
+            <a href="index.html" class="ui-nav__link" title="Inicio de Web">Inicio</a>
+            <a href="reportar.html" class="ui-nav__link is-active" title="Ver o hacer reportes">Reportar</a>
+            <a href="rescates.html" class="ui-nav__link" title="Rescates realizados">Rescates</a>
+        </nav>
+    </header>
+
+    <main class="ui-main">
+        <h2 class="ui-section-heading">Reportar un Nuevo Animal Rescatado</h2>
+
+        <section class="ui-section" aria-labelledby="sec-formulario">
+            <h3 id="sec-formulario" class="ui-subsection-heading">Datos del reporte</h3>
+            <article class="form-wrapper">
+                <form class="ui-form" action="#" method="post">
+                    <div class="form-group">
+                        <label for="titulo" class="form-label">Título del caso o nombre provisional:</label>
+                        <input type="text" id="titulo" name="titulo" class="form-control" required placeholder="Ej. Perrito encontrado en la vía...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria" class="form-label">Categoría:</label>
+                        <select id="categoria" name="categoria" class="form-select" required>
+                            <option value="">-- Seleccione una categoría --</option>
+                            <option value="perros">Perros</option>
+                            <option value="gatos">Gatos</option>
+                            <option value="fauna_silvestre">Fauna Silvestre</option>
+                        </select>
+                    </div>
+
+                    <fieldset class="form-group">
+                        <legend class="form-label">Nivel de urgencia médica:</legend>
+                        <div class="radio-option">
+                            <input type="radio" id="urgencia_alta" name="urgencia" value="Alta" required>
+                            <label for="urgencia_alta">Alta</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="urgencia_media" name="urgencia" value="Media">
+                            <label for="urgencia_media">Media</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="urgencia_baja" name="urgencia" value="Baja">
+                            <label for="urgencia_baja">Baja</label>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-group">
+                        <label for="descripcion" class="form-label">Descripción detallada del estado en que se encontró:</label>
+                        <textarea id="descripcion" name="descripcion" class="form-textarea" rows="5" cols="40" required placeholder="Describa las condiciones físicas, ubicación exacta y detalles relevantes..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Enviar Reporte</button>
+                    </div>
+                </form>
+            </article>
+        </section>
+    </main>
+
+    <footer class="ui-footer">
+        <p>© 2026 Amigos de animales. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

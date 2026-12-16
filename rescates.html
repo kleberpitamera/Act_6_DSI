@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Rescates - Amigos de animales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ui-page">
+    <header class="ui-header">
+        <div class="ui-header__brand">
+            <img src="img/logo.png" alt="Logo de la empresa" class="ui-header__img" width="180" height="80">
+            <div class="ui-header__info">
+                <h1 class="ui-title">Casos Registrados</h1>
+                <p class="ui-subtitle">En esta sección puedes visualizar el historial y estado de los animales rescatados</p>
+            </div>
+        </div>
+        <nav class="ui-nav" aria-label="Navegación principal">
+            <a href="index.html" class="ui-nav__link" title="Inicio de Web">Inicio</a>
+            <a href="reportar.html" class="ui-nav__link" title="Ver o hacer reportes">Reportar</a>
+            <a href="rescates.html" class="ui-nav__link is-active" title="Rescates realizados">Rescates</a>
+        </nav>
+    </header>
+
+    <main class="ui-main">
+        <h2 class="ui-section-heading">Historial de Rescates</h2>
+
+        <section class="ui-section" aria-labelledby="sec-tabla">
+            <h3 id="sec-tabla" class="ui-subsection-heading">Casos registrados</h3>
+            <article>
+                <p class="ui-description">A continuación se presenta la lista detallada de los rescates efectuados por el equipo:</p>
+
+                <div class="table-responsive">
+                    <table class="ui-table">
+                        <thead>
+                            <tr>
+                                <th>ID Caso</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Urgencia</th>
+                                <th>Estado Actual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>Firulais</td>
+                                <td>Perros</td>
+                                <td><span class="badge badge-alta">Alta</span></td>
+                                <td>En recuperación</td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>Luna</td>
+                                <td>Gatos</td>
+                                <td><span class="badge badge-media">Media</span></td>
+                                <td>Dado en adopción</td>
+                            </tr>
+                            <tr>
+                                <td>003</td>
+                                <td>Zorro gris</td>
+                                <td>Fauna Silvestre</td>
+                                <td><span class="badge badge-alta">Alta</span></td>
+                                <td>Liberado en reserva</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <h3 class="ui-subsection-heading" style="margin-top: 1.75rem;">Fichas de animales rescatados</h3>
+            <div class="cards-grid">
+                <section class="card" style="max-width: 320px">
+                    <img src="img/firulais.jpg" class="card-img-top" alt="Caso 001: Firulais">
+                    <div class="card-body">
+                        <span class="badge badge-alta">Urgencia: Alta</span>
+                        <h4 class="card-title">Firulais</h4>
+                        <p class="card-text">Categoría: Perros. Rescatado en situación vulnerable y bajo atención médica en el refugio. Estado: En recuperación.</p>
+                        <button type="button" class="btn-solid theme-primary js-abrir-caso" data-caso="firulais" aria-haspopup="dialog" aria-controls="modal-caso" aria-expanded="false">Inspeccionar caso</button>
+                    </div>
+                </section>
+
+                <section class="card" style="max-width: 320px">
+                    <img src="img/luna.jpg" class="card-img-top" alt="Caso 002: Luna">
+                    <div class="card-body">
+                        <span class="badge badge-media">Urgencia: Media</span>
+                        <h4 class="card-title">Luna</h4>
+                        <p class="card-text">Categoría: Gatos. Recuperación completada con éxito y lista para su nuevo hogar. Estado: Dado en adopción.</p>
+                        <button type="button" class="btn-solid theme-primary js-abrir-caso" data-caso="luna" aria-haspopup="dialog" aria-controls="modal-caso" aria-expanded="false">Revisar historial</button>
+                    </div>
+                </section>
+
+                <section class="card" style="max-width: 320px">
+                    <img src="img/zorro-gris.jpg" class="card-img-top" alt="Caso 003: Zorro gris">
+                    <div class="card-body">
+                        <span class="badge badge-alta">Urgencia: Alta</span>
+                        <h4 class="card-title">Zorro gris</h4>
+                        <p class="card-text">Categoría: Fauna Silvestre. Rehabilitado tras atención especializada y reintegrado de forma segura. Estado: Liberado en reserva.</p>
+                        <button type="button" class="btn-solid theme-primary js-abrir-caso" data-caso="zorro" aria-haspopup="dialog" aria-controls="modal-caso" aria-expanded="false">Ver detalles</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana emergente de detalles del caso -->
+    <div class="ui-modal-backdrop" id="modal-caso" role="dialog" aria-modal="true" aria-labelledby="titulo-caso" hidden>
+        <div class="ui-modal">
+            <div class="ui-modal__header">
+                <h3 id="titulo-caso" class="ui-modal__title">Detalle del caso</h3>
+                <button type="button" class="ui-modal__close" id="cerrar-caso" aria-label="Cerrar ventana">&times;</button>
+            </div>
+            <p class="ui-description" id="subtitulo-caso"></p>
+            <ul class="ui-modal__list" id="lista-caso"></ul>
+            <div class="ui-actions ui-modal__footer">
+                <button type="button" class="btn btn-primary" id="aceptar-caso">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="ui-footer">
+        <p>© 2026 Amigos de animales. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const infoCasos = {
+                firulais: {
+                    titulo: 'Caso #001 — Firulais',
+                    subtitulo: 'Información adicional sobre su evolución clínica y manejo diario:',
+                    items: [
+                        '<strong>Hallazgo inicial:</strong> Presentaba deshidratación moderada y una herida leve en la pata delantera izquierda.',
+                        '<strong>Tratamiento actual:</strong> Antibióticos pautados, curación diaria de vendaje y dieta blanda reforzada.',
+                        '<strong>Próximo control:</strong> Evaluación veterinaria en 5 días para definir si pasa a etapa de preadopción.'
+                    ]
+                },
+                luna: {
+                    titulo: 'Caso #002 — Luna',
+                    subtitulo: 'Información adicional sobre su proceso de integración familiar:',
+                    items: [
+                        '<strong>Ingreso y desparasitación:</strong> Ingresó con cuadro leve de otitis y parásitos externos, ya resueltos al 100%.',
+                        '<strong>Hogar asignado:</strong> Adoptada por una familia con patio cerrado y sin otras mascotas estresadas.',
+                        '<strong>Seguimiento postadopción:</strong> Primera visita de control realizada con buena adaptación y apetito normal.'
+                    ]
+                },
+                zorro: {
+                    titulo: 'Caso #003 — Zorro gris',
+                    subtitulo: 'Información adicional sobre su rehabilitación y liberación:',
+                    items: [
+                        '<strong>Motivo del rescate:</strong> Desorientado cerca de una zona de tránsito vehicular tras lluvias intensas.',
+                        '<strong>Rehabilitación:</strong> Permaneció en jaula de aclimatación sin contacto humano innecesario para preservar su instinto.',
+                        '<strong>Zona de liberación:</strong> Reubicado en sector boscoso protegido con monitoreo de fauna local.'
+                    ]
+                }
+            };
+
+            const botones = document.querySelectorAll('.js-abrir-caso');
+            const modal = document.getElementById('modal-caso');
+            const tituloEl = document.getElementById('titulo-caso');
+            const subtituloEl = document.getElementById('subtitulo-caso');
+            const listaEl = document.getElementById('lista-caso');
+            const btnCerrar = document.getElementById('cerrar-caso');
+            const btnAceptar = document.getElementById('aceptar-caso');
+            let botonActivo = null;
+
+            function abrirModalCaso(clave, disparador) {
+                const datos = infoCasos[clave];
+                if (!datos) return;
+
+                botonActivo = disparador;
+                tituloEl.textContent = datos.titulo;
+                subtituloEl.textContent = datos.subtitulo;
+                listaEl.innerHTML = datos.items.map((item) => `<li>${item}</li>`).join('');
+
+                botones.forEach((b) => b.setAttribute('aria-expanded', 'false'));
+                botonActivo.setAttribute('aria-expanded', 'true');
+
+                modal.hidden = false;
+                requestAnimationFrame(() => modal.classList.add('is-open'));
+                btnCerrar.focus();
+            }
+
+            function cerrarModalCaso() {
+                modal.classList.remove('is-open');
+                if (botonActivo) {
+                    botonActivo.setAttribute('aria-expanded', 'false');
+                }
+                setTimeout(() => {
+                    if (!modal.classList.contains('is-open')) {
+                        modal.hidden = true;
+                    }
+                }, 180);
+                if (botonActivo) {
+                    botonActivo.focus();
+                }
+            }
+
+            botones.forEach((boton) => {
+                boton.addEventListener('click', () => {
+                    abrirModalCaso(boton.dataset.caso, boton);
+                });
+            });
+
+            btnCerrar.addEventListener('click', cerrarModalCaso);
+            btnAceptar.addEventListener('click', cerrarModalCaso);
+
+            modal.addEventListener('click', (evento) => {
+                if (evento.target === modal) {
+                    cerrarModalCaso();
+                }
+            });
+
+            document.addEventListener('keydown', (evento) => {
+                if (evento.key === 'Escape' && !modal.hidden) {
+                    cerrarModalCaso();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

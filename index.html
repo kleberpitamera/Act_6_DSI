@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Amigos de animales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="ui-page">
+    <header class="ui-header">
+        <div class="ui-header__brand">
+            <img src="img/logo.png" alt="Logo de la empresa" class="ui-header__img" width="180" height="80">
+            <div class="ui-header__info">
+                <h1 class="ui-title">Centro de Rescate y Adopción</h1>
+                <p class="ui-subtitle">Centro dedicado al rescate y adopción de animales en situación vulnerable</p>
+            </div>
+        </div>
+        <nav class="ui-nav" aria-label="Navegación principal">
+            <a href="index.html" class="ui-nav__link is-active" title="Inicio de Web">Inicio</a>
+            <a href="reportar.html" class="ui-nav__link" title="Ver o hacer reportes">Reportar</a>
+            <a href="rescates.html" class="ui-nav__link" title="Rescates realizados">Rescates</a>
+        </nav>
+    </header>
+
+    <main class="ui-main">
+        <h2 class="ui-section-heading">Bienvenido a nuestro refugio</h2>
+
+        <section class="ui-section dashboard-overview" aria-labelledby="sec-refugio">
+            <h3 id="sec-refugio" class="ui-subsection-heading">Nuestra misión</h3>
+            <article class="card dashboard-card">
+                <div class="card-body">
+                    <h4 class="card-title">Cuidado, recuperación y adopción responsable</h4>
+                    <p class="card-text">Somos personas que nos dedicamos al cuidado de animales que no tuvieron una buena vida. Brindamos refugio, atención médica y buscamos un hogar responsable para cada uno de ellos.</p>
+                    <div class="ui-actions">
+                        <a href="reportar.html" class="btn btn-primary">Reportar un caso</a>
+                        <a href="rescates.html" class="btn btn-secondary">Ver rescates</a>
+                        <button type="button" class="btn btn-tertiary" id="btn-redes" aria-haspopup="dialog" aria-controls="modal-redes" aria-expanded="false">Nuestras redes sociales</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="ui-section" aria-labelledby="sec-accesos">
+            <h3 id="sec-accesos" class="ui-subsection-heading">Panel de gestión</h3>
+            <div class="dashboard-grid">
+                <article class="card">
+                    <div class="card-body">
+                        <span class="badge badge-alta">Urgencias</span>
+                        <h4 class="card-title">Registro de reportes</h4>
+                        <p class="card-text">Registra animales encontrados en situación de vulnerabilidad indicando categoría, urgencia médica y ubicación.</p>
+                        <a href="reportar.html" class="btn-solid theme-primary">Ir a reportar</a>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-body">
+                        <span class="badge badge-estado">Seguimiento</span>
+                        <h4 class="card-title">Historial de rescates</h4>
+                        <p class="card-text">Consulta el estado actual de los casos registrados, animales en recuperación, adoptados o liberados.</p>
+                        <a href="rescates.html" class="btn-solid theme-primary">Ver historial</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Ventana emergente de redes sociales -->
+    <div class="ui-modal-backdrop" id="modal-redes" role="dialog" aria-modal="true" aria-labelledby="titulo-redes" hidden>
+        <div class="ui-modal">
+            <div class="ui-modal__header">
+                <h3 id="titulo-redes" class="ui-modal__title">Nuestras redes sociales</h3>
+                <button type="button" class="ui-modal__close" id="cerrar-redes" aria-label="Cerrar ventana">&times;</button>
+            </div>
+            <p class="ui-description">Encuéntranos y contáctanos por nuestros canales oficiales:</p>
+            <ul class="ui-modal__list">
+                <li><strong>Instagram:</strong> @amigosdeanimales.ec</li>
+                <li><strong>TikTok:</strong> @amigosdeanimales_refugio</li>
+                <li><strong>WhatsApp:</strong> +593 99 482 1930</li>
+            </ul>
+            <div class="ui-actions ui-modal__footer">
+                <button type="button" class="btn btn-primary" id="aceptar-redes">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="ui-footer">
+        <p>© 2026 Amigos de animales. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        (function () {
+            const btnAbrir = document.getElementById('btn-redes');
+            const modal = document.getElementById('modal-redes');
+            const btnCerrar = document.getElementById('cerrar-redes');
+            const btnAceptar = document.getElementById('aceptar-redes');
+
+            function abrirModal() {
+                modal.hidden = false;
+                requestAnimationFrame(() => modal.classList.add('is-open'));
+                btnAbrir.setAttribute('aria-expanded', 'true');
+                btnCerrar.focus();
+            }
+
+            function cerrarModal() {
+                modal.classList.remove('is-open');
+                btnAbrir.setAttribute('aria-expanded', 'false');
+                setTimeout(() => {
+                    if (!modal.classList.contains('is-open')) {
+                        modal.hidden = true;
+                    }
+                }, 180);
+                btnAbrir.focus();
+            }
+
+            btnAbrir.addEventListener('click', abrirModal);
+            btnCerrar.addEventListener('click', cerrarModal);
+            btnAceptar.addEventListener('click', cerrarModal);
+
+            modal.addEventListener('click', (evento) => {
+                if (evento.target === modal) {
+                    cerrarModal();
+                }
+            });
+
+            document.addEventListener('keydown', (evento) => {
+                if (evento.key === 'Escape' && !modal.hidden) {
+                    cerrarModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
